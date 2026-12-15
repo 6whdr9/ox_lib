@@ -1,3 +1,5 @@
+> **WHDR Fork Notice:** This fork (`6whdr9/ox_lib`) adds live WHDR UI Theme (`whdrUiTheme` state bag + KVP) sync and 10 NUI theme presets across dialogs, menus, notifications, progress bars, skillchecks, and TextUI on top of upstream `v3.43.2`. See [WHDR_CHANGELOG.md](./WHDR_CHANGELOG.md) for all changes. Original credits & license: [NOTICE.md](./NOTICE.md) / [LICENSE](./LICENSE).
+
 <div align="center">
 
 # Ox Framework
