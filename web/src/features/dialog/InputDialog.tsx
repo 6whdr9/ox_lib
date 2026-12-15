@@ -173,17 +173,16 @@ const InputDialog: React.FC = () => {
                 </React.Fragment>
               );
             })}
-            <Group position="right" spacing={10}>
+            <Group position="right" spacing={10} mt={6}>
               <Button
                 uppercase
-                variant="default"
+                className="whdr-btn-secondary"
                 onClick={() => handleClose()}
-                mr={3}
                 disabled={fields.options?.allowCancel === false}
               >
                 {locale.ui.cancel}
               </Button>
-              <Button uppercase variant="light" type="submit">
+              <Button uppercase className="whdr-btn-primary" type="submit">
                 {locale.ui.confirm}
               </Button>
             </Group>

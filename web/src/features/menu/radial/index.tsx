@@ -9,40 +9,52 @@ import type { RadialMenuItem } from "../../../typings";
 import { useLocales } from "../../../providers/LocaleProvider";
 import LibIcon from "../../../components/LibIcon";
 
-const useStyles = createStyles((theme) => ({
+const useStyles = createStyles(() => ({
   wrapper: {
     position: "absolute",
     top: "50%",
     left: "50%",
     transform: "translate(-50%, -50%)",
+    filter: "drop-shadow(0 18px 42px rgba(0, 0, 0, 0.55))",
   },
   sector: {
-    fill: theme.colors.dark[6],
-    color: theme.colors.dark[0],
+    fill: "var(--bg-panel)",
+    stroke: "var(--border)",
+    strokeWidth: 1.5,
+    color: "var(--text-main)",
+    transition: "fill 0.16s ease, filter 0.16s ease",
 
     "&:hover": {
-      fill: theme.fn.primaryColor(),
+      fill: "var(--primary)",
       cursor: "pointer",
       "> g > text, > g > svg > path": {
         fill: "#fff",
       },
     },
     "> g > text": {
-      fill: theme.colors.dark[0],
+      fill: "var(--text-main)",
+      fontFamily: "var(--font-sans)",
+      fontWeight: 600,
       strokeWidth: 0,
+    },
+    "> g > svg > path": {
+      fill: "var(--text-main)",
     },
   },
   backgroundCircle: {
-    fill: theme.colors.dark[6],
+    fill: "var(--bg-dark)",
+    stroke: "var(--border)",
+    strokeWidth: 2,
   },
   centerCircle: {
-    fill: theme.fn.primaryColor(),
+    fill: "var(--primary)",
     color: "#fff",
-    stroke: theme.colors.dark[6],
-    strokeWidth: 4,
+    stroke: "var(--bg-dark)",
+    strokeWidth: 5,
+    transition: "filter 0.16s ease",
     "&:hover": {
       cursor: "pointer",
-      fill: theme.colors[theme.primaryColor][theme.fn.primaryShade() - 1],
+      filter: "brightness(1.12)",
     },
   },
   centerIconContainer: {

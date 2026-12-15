@@ -11,22 +11,24 @@ const progressCircle = keyframes({
   "100%": { strokeDasharray: `${33.5 * 2 * Math.PI}, 0` },
 });
 
-const useStyles = createStyles((theme, params: { position: "middle" | "bottom"; duration: number }) => ({
+const useStyles = createStyles((_theme, params: { position: "middle" | "bottom"; duration: number }) => ({
   container: {
     width: "100%",
-    height: params.position === "middle" ? "100%" : "20%",
+    height: params.position === "middle" ? "100%" : "22%",
     bottom: 0,
     position: "absolute",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
+    pointerEvents: "none",
   },
   progress: {
     "> svg > circle:nth-child(1)": {
-      stroke: theme.colors.dark[5],
+      stroke: "rgba(255, 255, 255, 0.12)",
     },
-    // Scuffed way of grabbing the first section and animating it
     "> svg > circle:nth-child(2)": {
+      stroke: "var(--primary)",
+      filter: "drop-shadow(0 0 6px var(--primary))",
       transition: "none",
       animation: `${progressCircle} linear forwards`,
       animationDuration: `${params.duration}ms`,
@@ -34,18 +36,33 @@ const useStyles = createStyles((theme, params: { position: "middle" | "bottom"; 
   },
   value: {
     textAlign: "center",
-    fontFamily: "Roboto Mono",
-    textShadow: theme.shadows.sm,
-    color: theme.colors.gray[3],
+    fontFamily: "var(--font-mono)",
+    fontVariantNumeric: "tabular-nums",
+    fontWeight: 800,
+    fontSize: "0.95rem",
+    color: "var(--text-main)",
   },
   label: {
     textAlign: "center",
-    textShadow: theme.shadows.sm,
-    color: theme.colors.gray[3],
-    height: 25,
+    fontSize: "0.86rem",
+    fontWeight: 700,
+    color: "var(--text-main)",
+    marginTop: 4,
+    maxWidth: 180,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
   },
   wrapper: {
     marginTop: params.position === "middle" ? 25 : undefined,
+    backgroundColor: "var(--hud-surface-strong)",
+    backgroundImage: "var(--ambient-glow)",
+    backdropFilter: "var(--blur-hud)",
+    WebkitBackdropFilter: "var(--blur-hud)",
+    border: "1px solid var(--border)",
+    borderRadius: "var(--radius-shell)",
+    boxShadow: "var(--shadow-card)",
+    padding: "12px 16px",
   },
 }));
 

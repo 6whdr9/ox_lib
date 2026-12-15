@@ -8,9 +8,11 @@ import remarkGfm from "remark-gfm";
 import type { AlertProps } from "../../typings";
 import MarkdownComponents from "../../config/MarkdownComponents";
 
-const useStyles = createStyles((theme) => ({
+const useStyles = createStyles(() => ({
   contentStack: {
-    color: theme.colors.dark[2],
+    color: "var(--text-muted)",
+    fontSize: "0.92rem",
+    lineHeight: 1.5,
   },
 }));
 
@@ -66,15 +68,15 @@ const AlertDialog: React.FC = () => {
           >
             {dialogData.content}
           </ReactMarkdown>
-          <Group position="right" spacing={10}>
+          <Group position="right" spacing={10} mt={6}>
             {dialogData.cancel && (
-              <Button uppercase variant="default" onClick={() => closeAlert("cancel")} mr={3}>
+              <Button uppercase className="whdr-btn-secondary" onClick={() => closeAlert("cancel")}>
                 {dialogData.labels?.cancel || locale.ui.cancel}
               </Button>
             )}
             <Button
               uppercase
-              variant={dialogData.cancel ? "light" : "default"}
+              className="whdr-btn-primary"
               color={dialogData.cancel ? theme.primaryColor : undefined}
               onClick={() => closeAlert("confirm")}
             >

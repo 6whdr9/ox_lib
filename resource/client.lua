@@ -22,10 +22,29 @@ function RegisterCommand(commandName, callback, restricted)
     end)
 end
 
+local function getWhdrTheme()
+    local stateTheme = LocalPlayer.state.whdrUiTheme
+    local theme = (type(stateTheme) == 'table' and stateTheme.theme) or GetResourceKvpString('whdr_ui_theme') or 'dark'
+    local accent = (type(stateTheme) == 'table' and stateTheme.accent) or GetResourceKvpString('whdr_ui_accent') or '#3b82f6'
+    return { theme = theme, accent = accent }
+end
+
 RegisterNUICallback('getConfig', function(_, cb)
     cb({
         primaryColor = GetConvar('ox:primaryColor', 'blue'),
-        primaryShade = GetConvarInt('ox:primaryShade', 8)
+        primaryShade = GetConvarInt('ox:primaryShade', 8),
+        whdrTheme = getWhdrTheme(),
+    })
+end)
+
+AddStateBagChangeHandler('whdrUiTheme', ('player:%s'):format(GetPlayerServerId(PlayerId())), function(_, _, value)
+    if type(value) ~= 'table' then return end
+    SendNUIMessage({
+        action = 'setWhdrTheme',
+        data = {
+            theme = value.theme or GetResourceKvpString('whdr_ui_theme') or 'dark',
+            accent = value.accent or GetResourceKvpString('whdr_ui_accent') or '#3b82f6',
+        }
     })
 end)
 

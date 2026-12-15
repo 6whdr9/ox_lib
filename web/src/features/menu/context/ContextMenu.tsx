@@ -13,37 +13,51 @@ const openMenu = (id: string | undefined) => {
   fetchNui<ContextMenuProps>("openContext", { id: id, back: true });
 };
 
-const useStyles = createStyles((theme, params: { position?: ContextMenuPosition }) => ({
+const useStyles = createStyles((_theme, params: { position?: ContextMenuPosition }) => ({
   container: {
     position: "absolute",
     top: params.position === "bottom-left" || params.position === "bottom-right" ? undefined : "15%",
     bottom: params.position === "bottom-left" || params.position === "bottom-right" ? "15%" : undefined,
-    left: params.position === "top-left" || params.position === "bottom-left" ? "25%" : undefined,
-    right: params.position === "top-left" || params.position === "bottom-left" ? undefined : "25%",
-    width: 320,
+    left: params.position === "top-left" || params.position === "bottom-left" ? "20%" : undefined,
+    right: params.position === "top-left" || params.position === "bottom-left" ? undefined : "20%",
+    width: 344,
+    backgroundColor: "var(--bg-dark)",
+    backgroundImage: "var(--ambient-glow)",
+    backdropFilter: "var(--blur-shell)",
+    WebkitBackdropFilter: "var(--blur-shell)",
+    borderRadius: "var(--radius-shell)",
+    border: "1px solid var(--border)",
+    boxShadow: "var(--shadow-shell)",
+    overflow: "hidden",
   },
   header: {
-    justifyContent: "center",
+    justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
-    gap: 6,
+    backgroundColor: "var(--bg-panel)",
+    borderBottom: "1px solid var(--border)",
+    padding: "11px 14px",
+    gap: 8,
   },
   titleContainer: {
-    borderRadius: 4,
-    flex: "1 85%",
-    backgroundColor: theme.colors.dark[6],
+    flex: 1,
+    minWidth: 0,
   },
   titleText: {
-    color: theme.colors.dark[0],
-    padding: 6,
+    color: "var(--text-main)",
+    fontWeight: 800,
+    fontSize: "1.02rem",
+    letterSpacing: "-0.01em",
     textAlign: "center",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   },
   buttonsContainer: {
-    maxHeight: 560,
-    overflowY: "scroll",
+    maxHeight: 540,
+    overflowY: "auto",
+    padding: 10,
   },
   buttonsFlexWrapper: {
-    gap: 3,
+    gap: 6,
   },
 }));
 

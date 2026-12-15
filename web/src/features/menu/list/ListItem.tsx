@@ -13,50 +13,67 @@ interface Props {
   checked: boolean;
 }
 
-const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
+const useStyles = createStyles((_theme, params: { iconColor?: string }) => ({
   buttonContainer: {
-    backgroundColor: theme.colors.dark[6],
-    borderRadius: theme.radius.md,
+    backgroundColor: "var(--bg-card)",
+    border: "1px solid var(--border)",
+    borderInlineStartWidth: 3,
+    borderInlineStartStyle: "solid",
+    borderInlineStartColor: "transparent",
+    borderRadius: "var(--radius)",
     padding: 2,
-    height: 60,
+    height: 58,
     scrollMargin: 8,
+    color: "var(--text-main)",
+    transition: "background-color 0.14s ease, border-color 0.14s ease",
     "&:focus": {
-      backgroundColor: theme.colors.dark[4],
+      backgroundColor: "var(--primary-soft)",
+      borderColor: "var(--primary)",
+      borderInlineStartColor: "var(--primary)",
       outline: "none",
     },
   },
   iconImage: {
-    maxWidth: 32,
+    maxWidth: 30,
   },
   buttonWrapper: {
-    paddingLeft: 5,
+    paddingLeft: 8,
     paddingRight: 12,
     height: "100%",
   },
   iconContainer: {
     display: "flex",
     alignItems: "center",
-    width: 32,
-    height: 32,
+    justifyContent: "center",
+    width: 34,
+    height: 34,
+    borderRadius: "var(--radius-sm)",
+    backgroundColor: "var(--bg-panel)",
+    border: "1px solid var(--border)",
+    flexShrink: 0,
   },
   icon: {
-    fontSize: 24,
-    color: params.iconColor || theme.colors.dark[2],
+    fontSize: 18,
+    color: params.iconColor || "var(--primary)",
   },
   label: {
-    color: theme.colors.dark[2],
+    color: "var(--text-muted)",
     textTransform: "uppercase",
-    fontSize: 12,
+    fontSize: "0.72rem",
+    fontWeight: 700,
+    letterSpacing: "0.03em",
     verticalAlign: "middle",
   },
   chevronIcon: {
-    fontSize: 14,
-    color: theme.colors.dark[2],
+    fontSize: 13,
+    color: "var(--text-muted)",
   },
   scrollIndexValue: {
-    color: theme.colors.dark[2],
-    textTransform: "uppercase",
-    fontSize: 14,
+    color: "var(--text-muted)",
+    fontFamily: "var(--font-mono)",
+    fontVariantNumeric: "tabular-nums",
+    fontSize: "0.82rem",
+    fontWeight: 600,
   },
   progressStack: {
     width: "100%",
@@ -64,7 +81,8 @@ const useStyles = createStyles((theme, params: { iconColor?: string }) => ({
   },
   progressLabel: {
     verticalAlign: "middle",
-    marginBottom: 3,
+    marginBottom: 4,
+    fontWeight: 600,
   },
 }));
 

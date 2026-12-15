@@ -289,14 +289,14 @@
 
 html {
   color-scheme: normal !important;
+  font-size: var(--font-base, 14px);
 }
 
 body {
   background: none !important;
   margin: 0;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
-    "Helvetica Neue", sans-serif;
+  font-family: var(--font-sans, "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif);
+  color: var(--text-main, #f8fafc);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   height: 100vh;
@@ -313,7 +313,7 @@ p {
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
 }
 
 @keyframes progress-bar {

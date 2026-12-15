@@ -47,32 +47,44 @@ type CustomPosition = keyof typeof customPositions;
 
 const isCustomPosition = (position: string): position is CustomPosition => position in customPositions;
 
-const useStyles = createStyles((theme) => ({
+const useStyles = createStyles(() => ({
   container: {
-    width: 300,
+    width: 332,
+    maxWidth: "88vw",
     height: "fit-content",
-    backgroundColor: theme.colors.dark[6],
-    color: theme.colors.dark[0],
-    padding: 12,
-    borderRadius: theme.radius.sm,
-    fontFamily: "Roboto",
-    boxShadow: theme.shadows.sm,
+    backgroundColor: "var(--hud-surface-strong)",
+    backgroundImage: "var(--ambient-glow)",
+    backdropFilter: "var(--blur-hud)",
+    WebkitBackdropFilter: "var(--blur-hud)",
+    color: "var(--text-main)",
+    padding: "12px 14px",
+    borderRadius: "var(--radius)",
+    border: "1px solid var(--border)",
+    borderInlineStartWidth: 3,
+    borderInlineStartStyle: "solid",
+    fontFamily: "var(--font-sans)",
+    boxShadow: "var(--shadow-card)",
   },
   title: {
-    fontWeight: 500,
-    lineHeight: "normal",
+    fontWeight: 700,
+    fontSize: "0.94rem",
+    color: "var(--text-main)",
+    lineHeight: 1.3,
+    letterSpacing: "-0.01em",
   },
   description: {
-    fontSize: 12,
-    color: theme.colors.dark[2],
-    fontFamily: "Roboto",
-    lineHeight: "normal",
+    fontSize: "0.82rem",
+    color: "var(--text-muted)",
+    fontFamily: "var(--font-sans)",
+    lineHeight: 1.4,
+    marginTop: 2,
   },
   descriptionOnly: {
-    fontSize: 14,
-    color: theme.colors.dark[2],
-    fontFamily: "Roboto",
-    lineHeight: "normal",
+    fontSize: "0.9rem",
+    fontWeight: 500,
+    color: "var(--text-main)",
+    fontFamily: "var(--font-sans)",
+    lineHeight: 1.4,
   },
 }));
 
@@ -160,23 +172,35 @@ const Notifications: React.FC = () => {
       }
     }
 
+    let accentColor: string;
+    let accentSoft: string;
     if (!data.iconColor) {
       switch (data.type) {
         case "error":
-          iconColor = "red.6";
+          iconColor = "#ef4444";
+          accentColor = "var(--danger)";
+          accentSoft = "var(--danger-soft)";
           break;
         case "success":
-          iconColor = "teal.6";
+          iconColor = "#10b981";
+          accentColor = "var(--success)";
+          accentSoft = "var(--success-soft)";
           break;
         case "warning":
-          iconColor = "yellow.6";
+          iconColor = "#f59e0b";
+          accentColor = "var(--warning)";
+          accentSoft = "var(--warning-soft)";
           break;
         default:
-          iconColor = "blue.6";
+          iconColor = "#38bdf8";
+          accentColor = "var(--primary)";
+          accentSoft = "var(--primary-soft)";
           break;
       }
     } else {
       iconColor = tinycolor(data.iconColor).toRgbString();
+      accentColor = iconColor;
+      accentSoft = tinycolor(data.iconColor).setAlpha(0.16).toRgbString();
     }
 
     toast.custom(
@@ -184,6 +208,7 @@ const Notifications: React.FC = () => {
         <Box
           sx={{
             animation: getAnimation(t.visible, position),
+            borderInlineStartColor: accentColor,
             ...data.style,
           }}
           className={`${classes.container}`}
@@ -194,12 +219,15 @@ const Notifications: React.FC = () => {
                 {data.showDuration ? (
                   <RingProgress
                     key={toastKey}
-                    size={38}
-                    thickness={2}
+                    size={40}
+                    thickness={2.5}
                     sections={[{ value: 100, color: iconColor }]}
                     style={{ alignSelf: !data.alignIcon || data.alignIcon === "center" ? "center" : "start" }}
                     styles={{
                       root: {
+                        "> svg > circle:nth-of-type(1)": {
+                          stroke: "var(--border)",
+                        },
                         "> svg > circle:nth-of-type(2)": {
                           animation: `${durationCircle} linear forwards reverse`,
                           animationDuration: `${duration}ms`,
@@ -210,25 +238,32 @@ const Notifications: React.FC = () => {
                     label={
                       <Center>
                         <ThemeIcon
-                          color={iconColor}
                           radius="xl"
-                          size={32}
-                          variant={tinycolor(iconColor).getAlpha() < 0 ? undefined : "light"}
+                          size={30}
+                          sx={{
+                            backgroundColor: accentSoft,
+                            color: accentColor,
+                            border: `1px solid ${accentColor}`,
+                          }}
                         >
-                          <LibIcon icon={data.icon} fixedWidth color={iconColor} animation={data.iconAnimation} />
+                          <LibIcon icon={data.icon} fixedWidth color={accentColor} animation={data.iconAnimation} />
                         </ThemeIcon>
                       </Center>
                     }
                   />
                 ) : (
                   <ThemeIcon
-                    color={iconColor}
-                    radius="xl"
-                    size={32}
-                    variant={tinycolor(iconColor).getAlpha() < 0 ? undefined : "light"}
+                    radius="md"
+                    size={34}
+                    sx={{
+                      backgroundColor: accentSoft,
+                      color: accentColor,
+                      border: `1px solid ${accentColor}`,
+                      boxShadow: `0 0 12px ${accentSoft}`,
+                    }}
                     style={{ alignSelf: !data.alignIcon || data.alignIcon === "center" ? "center" : "start" }}
                   >
-                    <LibIcon icon={data.icon} fixedWidth color={iconColor} animation={data.iconAnimation} />
+                    <LibIcon icon={data.icon} fixedWidth color={accentColor} animation={data.iconAnimation} />
                   </ThemeIcon>
                 )}
               </>

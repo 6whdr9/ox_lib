@@ -1,22 +1,24 @@
 import { Box, createStyles, Text } from "@mantine/core";
 import React from "react";
 
-const useStyles = createStyles((theme) => ({
+const useStyles = createStyles(() => ({
   container: {
     textAlign: "center",
-    borderTopLeftRadius: theme.radius.md,
-    borderTopRightRadius: theme.radius.md,
-    backgroundColor: theme.colors.dark[6],
-    height: 60,
+    backgroundColor: "var(--bg-panel)",
+    borderBottom: "1px solid var(--border)",
+    height: 56,
     width: 384,
+    padding: "0 18px",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
   },
   heading: {
-    fontSize: 24,
+    fontSize: "1.1rem",
     textTransform: "uppercase",
-    fontWeight: 500,
+    fontWeight: 800,
+    letterSpacing: "0.02em",
+    color: "var(--text-main)",
   },
 }));
 
